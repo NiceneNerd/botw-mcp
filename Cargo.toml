@@ -1,0 +1,26 @@
+[package]
+name = "botw-mcp"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+description = "MCP server for inspecting and editing Breath of the Wild data files"
+license = "GPL-3.0-or-later"
+
+[dependencies]
+anyhow = "1"
+botw-utils = "0.6"
+clap = { version = "4", features = ["derive"] }
+glob = "0.3"
+msbt = { git = "https://github.com/NiceneNerd/msbt-rs", tag = "v0.2.0" }
+msyt = { git = "https://github.com/NiceneNerd/msyt", tag = "v2.1.0", features = ["yaml"] }
+rmcp = { version = "3", features = ["server", "macros", "transport-io", "schemars"] }
+roead = { version = "=2.1.1", features = ["yaml", "aamp-names", "with-serde"] }
+rstb = { version = "2", features = ["botw-data", "json", "calc", "yaz0"] }
+schemars = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "io-std", "io-util"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
